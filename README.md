@@ -1,5 +1,5 @@
-# idea_demo1 SpringBoot 后端项目
-基于Spring Boot搭建的综合后端服务项目，整合了权限安全、Redis、WebSocket、MyBatis-Plus、接口文档、跨域、异步任务等常用后端能力，内置多业务控制器，可用于日常业务开发、即时通讯、文件上传等场景。
+# SpringBoot2 后端项目
+基于Spring Boot2搭建的综合后端服务项目，整合了权限安全、Redis、WebSocket、MyBatis-Plus、接口文档、跨域、异步任务等常用后端能力，内置多业务控制器，可用于日常业务开发、即时通讯、文件上传等场景。
 
 ## 目录结构说明
 ```text

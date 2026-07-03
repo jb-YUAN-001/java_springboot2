@@ -1,0 +1,54 @@
+server:
+  port: 25085
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    # 新增这一行，和上面的 host、port 保持同级缩进
+    enable: false
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  # 数据库
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/screen_monitor?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: admin123
+  # 关闭security默认登录弹窗
+  security:
+    user:
+      name: admin
+      password: 123456
+  # 文件上传配置
+  servlet:
+    multipart:
+      # 单个文件最大 10MB
+      max-file-size: 10MB
+      # 单次请求总文件 50MB
+      max-request-size: 50MB
+
+# 自定义上传路径
+upload:
+  # 本地存储目录
+  local-path: E:/UploadFiles/files/
+  # 访问前缀（用于url回显）
+  prefix: /upload
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.admin.entity.po
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT配置
+jwt:
+  secret: admin123456admin123456admin123456admin123456
+  expire: 86400000 # 1天过期

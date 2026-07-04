@@ -37,5 +37,5 @@ public class ChatMessage {
     private LocalDateTime createTime;
 
     @TableLogic
-    private Integer deleted;
+    private Integer delFlag;
 }

@@ -13,6 +13,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 通过使用@SpringBootApplication注解，我们可以简化Spring Boot应用的配置和启动过程，使得开发者能够更快速地构建和部署Spring Boot应用。
  */
 @SpringBootApplication
+@MapperScan("com.myfirst.boot.mapper")
 public class MainApplication {
     public static void main(String[] args) {
         SpringApplication.run(MainApplication.class, args);

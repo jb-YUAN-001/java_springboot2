@@ -37,5 +37,5 @@ public class Product {
      * @TableLogic 标记该字段为逻辑删除字段
      */
     @TableLogic
-    private Integer deleted;
+    private Integer delFlag;
 }

@@ -10,9 +10,14 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/system/user")
@@ -31,6 +36,20 @@ public class SysUserController {
         String browser = request.getHeader("User-Agent");
         String token = userService.login(loginDTO, ip, browser, browser);
         return R.ok(token);
+    }
+
+    @GetMapping("/test/currentPerms")
+    public R<?> getCurrentPerms() {
+        // 从上下文获取当前认证信息
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        // 取出所有权限，转成字符串列表
+        List<String> permList = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.toList());
+
+        System.out.println("当前用户权限：" + permList);
+        return R.ok(permList);
     }
 
     @PostMapping("/logout")

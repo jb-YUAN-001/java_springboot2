@@ -1,6 +1,7 @@
 package com.myfirst.boot.entity.dto;
 
 import lombok.Data;
+import java.util.List;
 
 @Data
 public class UserDTO {
@@ -12,4 +13,5 @@ public class UserDTO {
     private String phone;
     private Integer status;
     private Integer online;
+    private List<Long> roleIds;
 }

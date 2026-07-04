@@ -7,8 +7,10 @@ import com.myfirst.boot.entity.dto.UserDTO;
 import com.myfirst.boot.entity.dto.UserQueryDTO;
 import com.myfirst.boot.entity.po.SysLoginLog;
 import com.myfirst.boot.entity.po.SysUser;
+import com.myfirst.boot.entity.po.SysUserRole;
 import com.myfirst.boot.mapper.SysLoginLogMapper;
 import com.myfirst.boot.mapper.SysUserMapper;
+import com.myfirst.boot.mapper.SysUserRoleMapper;
 import com.myfirst.boot.service.SysUserService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
@@ -32,6 +34,9 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     private SysLoginLogMapper loginLogMapper;
     @Autowired
     private HttpServletRequest request;
+
+    @Autowired
+    private SysUserRoleMapper sysUserRoleMapper;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -79,6 +84,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         log.setStatus(1);
         log.setMsg("登录成功");
         loginLogMapper.insert(log);
+        loginLogMapper.insert(log);
         return token;
     }
 
@@ -93,6 +99,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void addUser(UserDTO dto) {
         // 校验账号唯一
         long count = count(Wrappers.<SysUser>lambdaQuery()
@@ -110,6 +117,16 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         user.setPhone(dto.getPhone());
         user.setStatus(1);
         save(user);
+
+        // 绑定角色
+        if (dto.getRoleIds() != null && !dto.getRoleIds().isEmpty()) {
+            for (Long roleId : dto.getRoleIds()) {
+                SysUserRole ur = new SysUserRole();
+                ur.setUserId(user.getUserId());
+                ur.setRoleId(roleId);
+                sysUserRoleMapper.insert(ur);
+            }
+        }
     }
 
     @Override

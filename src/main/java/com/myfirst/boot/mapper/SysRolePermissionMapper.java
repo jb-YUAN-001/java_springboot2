@@ -14,4 +14,9 @@ public interface SysRolePermissionMapper extends BaseMapper<SysRolePermission> {
      * 根据角色ID联表查询权限列表（联表：sys_role_permission + sys_permission）
      */
     List<SysPermission> getPermsByRoleId(@Param("roleId") Long roleId);
+
+    /**
+     * 根据用户ID查询权限标识字符串列表（用于鉴权）
+     */
+    List<String> getPermCodesByUserId(@Param("userId") Long userId);
 }

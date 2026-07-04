@@ -20,22 +20,9 @@ public class SysPermissionController {
     private SysPermissionService permissionService;
 
     /**
-     * 分页查询权限列表（权限管理页面使用）
-     */
-    @GetMapping("/list")
-    @ApiOperation("分页查询权限列表")
-    public R<IPage<SysPermission>> list(
-            @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "10") Integer pageSize,
-            @RequestParam(required = false) String permName) {
-        IPage<SysPermission> page = permissionService.pageQuery(pageNum, pageSize, permName);
-        return R.ok(page);
-    }
-
-    /**
      * 查询全量权限列表（角色分配权限弹窗使用，仅返回未删除数据）
      */
-    @GetMapping("/all")
+    @GetMapping("/list")
     @ApiOperation("查询全量权限列表")
     public R<List<SysPermission>> getAll() {
         List<SysPermission> list = permissionService.getAllPermList();

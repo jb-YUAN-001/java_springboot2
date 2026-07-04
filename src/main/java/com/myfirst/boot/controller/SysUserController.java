@@ -5,17 +5,22 @@ import com.myfirst.boot.entity.dto.LoginDTO;
 import com.myfirst.boot.entity.dto.UserDTO;
 import com.myfirst.boot.entity.dto.UserQueryDTO;
 import com.myfirst.boot.entity.po.SysUser;
+import com.myfirst.boot.mapper.SysRolePermissionMapper;
+import com.myfirst.boot.mapper.SysUserMapper;
 import com.myfirst.boot.service.SysUserService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -28,6 +33,10 @@ public class SysUserController {
     private SysUserService userService;
     @Autowired
     private HttpServletRequest request;
+    @Autowired
+    private SysUserMapper sysUserMapper;
+    @Autowired
+    private SysRolePermissionMapper sysRolePermissionMapper;
 
     @PostMapping("/login")
     @ApiOperation("账号登录，返回Token")
@@ -100,4 +109,15 @@ public class SysUserController {
         SysUser user = userService.getById(userId);
         return R.ok(user);
     }
+
+//    @GetMapping("/perms/{username}")
+//    @ApiOperation("根据用户名查询权限列表")
+//    public R<List<String>> getPermsByUsername(@PathVariable String username) {
+//        SysUser user = sysUserMapper.selectOne(Wrappers.<SysUser>lambdaQuery().eq(SysUser::getUsername, username));
+//        if (user == null) {
+//            return R.ok(Collections.emptyList());
+//        }
+//        List<String> perms = sysRolePermissionMapper.getPermCodesByUserId(user.getUserId());
+//        return R.ok(perms == null ? Collections.emptyList() : perms);
+//    }
 }

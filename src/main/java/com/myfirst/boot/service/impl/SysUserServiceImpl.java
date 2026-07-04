@@ -84,7 +84,6 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
         log.setStatus(1);
         log.setMsg("登录成功");
         loginLogMapper.insert(log);
-        loginLogMapper.insert(log);
         return token;
     }
 
